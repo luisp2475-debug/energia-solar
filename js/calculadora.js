@@ -51,9 +51,14 @@ function calcular(evento) {
         const meses = saldo / ahorroMensual;
 
         // Guardar resultados para recuperarlos en Contacto
-        sessionStorage.setItem("potenciaSolar", potencia);
-        sessionStorage.setItem("costoSolar", costo);
-        sessionStorage.setItem("ahorroSolar", ahorroMensual);
+        // Guardar la potencia con formato para mostrarla en Contacto
+sessionStorage.setItem("potenciaSolar", potencia.toLocaleString());
+
+// Guardar el costo con separadores para facilitar su lectura
+sessionStorage.setItem("costoSolar", costo.toLocaleString());
+
+// Guardar el ahorro con formato y evitar los decimales largos visibles
+sessionStorage.setItem("ahorroSolar", ahorroMensual.toLocaleString());
 
         // Mostrar los resultados debajo del formulario
         resultado.textContent =

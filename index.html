@@ -1,33 +1,36 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <!-- Permitir caracteres como tildes y la ñ -->
     <meta charset="UTF-8">
+
+    <!-- Adaptar la vista al ancho del dispositivo -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Definir el título de la pestaña -->
     <title>Energía Solar</title>
+
+    <!-- Cargar los estilos compartidos por las tres páginas -->
     <link rel="stylesheet" href="css/estilos.css">
-    <!-- Cargar el archivo que crea las tarjetas de servicios -->
+
+    <!-- Cargar el código que genera las tarjetas de servicios -->
     <script src="js/servicios.js" defer></script>
 </head>
 
 <body>
+    <!-- Encabezado del sitio -->
     <header>
         <h1>Energía Solar Para Todos</h1>
+
+        <!-- Menú de navegación entre las tres páginas -->
         <nav>
-    <a href="index.html">Inicio</a>
-    <a href="calculadora.html">Calculadora</a>
-    <a href="contacto.html">Contacto</a>
-    
-</nav>
+            <a href="index.html">Inicio</a>
+            <a href="calculadora.html">Calculadora</a>
+            <a href="contacto.html">Contacto</a>
+        </nav>
     </header>
 
-<!-- Agrupa los servicios que ofrecemos -->
-<section>
-    <h2>Nuestros servicios</h2>
-
-    <!-- JavaScript colocará aquí las tarjetas -->
-    <div id="servicios"></div>
-</section>
-
+    <!-- Contenido principal con los márgenes definidos en el CSS -->
     <main>
         <h2>Bienvenido a Energía Solar Para Todos</h2>
 
@@ -60,15 +63,16 @@
             sin intereses.
         </p>
 
-        <!-- Agrupa los servicios que ofrecemos -->
-<section>
-    <h2>Nuestros servicios</h2>
+        <!-- Agrupar los servicios dentro del contenido principal -->
+        <section>
+            <h2>Nuestros servicios</h2>
 
-    <!-- JavaScript colocará aquí las tarjetas -->
-    <div id="servicios"></div>
-</section>
+            <!-- Usar un único contenedor para las tarjetas de JavaScript -->
+            <div id="servicios"></div>
+        </section>
     </main>
 
+    <!-- Pie de página compartido por el sitio -->
     <footer>
         <p>© 2026 Energía Solar Para Todos.</p>
     </footer>
