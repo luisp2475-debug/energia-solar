@@ -1,39 +1,58 @@
-/* Incluir el espacio interior y el borde en el ancho de los elementos */
+/* Incluir borde y espacio interior dentro del ancho */
 * {
     box-sizing: border-box;
 }
 
-/* Definir los estilos generales de las tres páginas */
+/* Estilos generales compartidos */
 body {
     margin: 0;
     font-family: Arial;
     line-height: 1.6;
     background-color: white;
     color: #20352b;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
-/* Dar fondo, espacio interior y alineación al encabezado */
+/* Fondo del encabezado */
 header {
     padding: 24px 16px;
     background-color: #20352b;
     color: white;
-    text-align: center;
 }
 
-/* Ajustar el título que está dentro del encabezado */
-header h1 {
-    margin: 0 0 16px;
-    font-size: 1.5rem;
+/* Agrupar logo y menú en columna para celular */
+.encabezado-contenido {
+    width: 90%;
+    
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
 }
 
-/* Organizar el menú en columna para celular */
+/* Ajustar el logo conservando su proporción */
+.logo {
+    display: block;
+    width: 260px;
+    max-width: 100%;
+    height: auto;
+}
+
+/* Menú móvil */
 nav {
     display: flex;
     flex-direction: column;
     gap: 8px;
 }
 
-/* Dar estilo a cada enlace del menú */
+.encabezado-contenido nav {
+    width: 100%;
+}
+
+/* Enlaces del menú */
 nav a {
     display: block;
     padding: 10px 16px;
@@ -41,22 +60,28 @@ nav a {
     background-color: #f2c14e;
     color: #20352b;
     text-decoration: none;
+    text-align: center;
 }
 
-/* Centrar el contenido principal y dejar espacio a los lados */
+/* Contenido principal centrado */
 main {
     width: 90%;
-    max-width: 1100px;
+    
     margin: 0 auto;
     padding: 32px 0;
+    flex: 1;
 }
 
-/* Compartir el tamaño de los subtítulos */
+/* Jerarquía de títulos */
+main h1 {
+    font-size: 1.75rem;
+}
+
 h2 {
     font-size: 1.5rem;
 }
 
-/* Organizar ambos formularios en una columna */
+/* Distribución compartida de formularios */
 #formulario-calculadora,
 #formulario-contacto {
     display: flex;
@@ -65,7 +90,7 @@ h2 {
     max-width: 500px;
 }
 
-/* Compartir los estilos de los campos de ambos formularios */
+/* Campos de los formularios */
 #formulario-calculadora input,
 #formulario-contacto input {
     width: 100%;
@@ -76,7 +101,7 @@ h2 {
     font-size: 1rem;
 }
 
-/* Compartir los estilos de los botones de ambos formularios */
+/* Botones de los formularios */
 #formulario-calculadora button,
 #formulario-contacto button {
     padding: 12px 16px;
@@ -89,7 +114,7 @@ h2 {
     cursor: pointer;
 }
 
-/* Dar estilo a cada tarjeta de servicio */
+/* Apariencia de las tarjetas */
 .tarjeta {
     padding: 20px;
     border: 1px solid #718078;
@@ -97,14 +122,34 @@ h2 {
     background-color: #f4f7f5;
 }
 
-/* Mostrar las tarjetas en una columna para celular */
+/* Fotografías del mismo tamaño y proporción */
+.imagen-servicio {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+/* Una columna de servicios para celular */
+#accesos-servicios,
 #servicios {
     display: grid;
     grid-template-columns: 1fr;
     gap: 16px;
 }
 
-/* Dar estilo al pie de las tres páginas */
+/* Enlaces Más información */
+#accesos-servicios a {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 6px;
+    background-color: #f2c14e;
+    color: #20352b;
+    text-decoration: none;
+}
+
+/* Pie de página */
 footer {
     padding: 20px 16px;
     background-color: #20352b;
@@ -112,26 +157,28 @@ footer {
     text-align: center;
 }
 
-/* Aplicar estos cambios desde 768 px */
+/* Distribución para tablet */
 @media (min-width: 768px) {
-
-    /* Colocar los enlaces del menú en fila y centrarlos */
     nav {
         flex-direction: row;
         justify-content: center;
     }
 
-    /* Mostrar dos columnas de servicios */
+    /* Cuatro servicios distribuidos en dos filas */
+    #accesos-servicios,
     #servicios {
         grid-template-columns: 1fr 1fr;
     }
 }
 
-/* Aplicar estos cambios desde 1024 px */
+/* Logo a la izquierda y menú a la derecha en computador */
 @media (min-width: 1024px) {
+    .encabezado-contenido {
+        flex-direction: row;
+        justify-content: space-between;
+    }
 
-    /* Mostrar tres columnas de servicios */
-    #servicios {
-        grid-template-columns: 1fr 1fr 1fr;
+    .encabezado-contenido nav {
+        width: auto;
     }
 }

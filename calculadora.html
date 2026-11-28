@@ -3,94 +3,90 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calculadora | Energía Solar</title>
+
+    <title>Calculadora | Energía para Todos</title>
+
+    <!-- Conservar el archivo JavaScript que ya calcula y guarda datos -->
     <link rel="stylesheet" href="css/estilos.css">
-    <!-- Carga el JavaScript después de que se haya leído el HTML -->
     <script src="js/calculadora.js" defer></script>
 </head>
 
 <body>
+    <!-- Encabezado compartido -->
     <header>
-        <h1>Energía Solar Para Todos</h1>
+        <div class="encabezado-contenido">
+            <a href="index.html">
+                <img
+                    class="logo"
+                    src="imagenes/logo-energia-para-todos.png"
+                    alt="Energía para Todos">
+            </a>
 
-        <nav>
-            <a href="index.html">Inicio</a>
-            <a href="calculadora.html">Calculadora</a>
-            <a href="contacto.html">Contacto</a>
-        </nav>
+            <nav>
+                <a href="index.html">Inicio</a>
+                <a href="index.html#nuestros-servicios">Servicios</a>
+                <a href="calculadora.html">Calculadora</a>
+                <a href="contacto.html">Contacto</a>
+            </nav>
+        </div>
     </header>
 
     <main>
-        <h2>Calcula tu plan de pago</h2>
+        <h1>Calcula tu plan de pago</h1>
 
         <p>
             Ingresa el consumo, los días facturados y el valor del
-    servicio de energía. Excluye aseo, créditos y otros cobros.
+            servicio de energía. Excluye aseo, créditos y otros cobros.
         </p>
 
         <p>
             El simulador estima un ahorro del 50 % del valor de energía,
-    un pago inicial del 50 % del sistema y el pago del saldo
-    con ese ahorro, sin intereses.
+            un pago inicial del 50 % del sistema y el pago del saldo
+            con ese ahorro, sin intereses.
         </p>
 
- <!-- Agrupa los datos de la factura que usará la calculadora -->
-<form id="formulario-calculadora">
+        <!-- Mantener los identificadores que usa calculadora.js -->
+        <form id="formulario-calculadora">
+            <label for="consumo">
+                Consumo de energía de la factura en kWh
+            </label>
+            <input
+                type="number"
+                id="consumo"
+                name="consumo"
+                min="0.01"
+                step="0.01"
+                required>
 
-    <!-- El atributo for conecta el texto con el campo consumo -->
-    <label for="consumo">
-        Consumo de energía de la factura en kWh
-    </label>
+            <label for="dias">Número de días facturados</label>
+            <input
+                type="number"
+                id="dias"
+                name="dias"
+                min="1"
+                step="1"
+                required>
 
-    <!-- Permite ingresar un consumo positivo con decimales -->
-    <input
-        type="number"
-        id="consumo"
-        name="consumo"
-        min="0.01"
-        step="0.01"
-        required>
+            <label for="factura">
+                Valor del servicio de energía en pesos colombianos
+            </label>
+            <input
+                type="number"
+                id="factura"
+                name="factura"
+                min="1"
+                step="1"
+                required>
 
-    <!-- Los días permiten calcular el consumo diario -->
-    <label for="dias">
-        Número de días facturados
-    </label>
+            <button type="submit">Calcular</button>
+        </form>
 
-    <!-- Los días deben ser números enteros positivos -->
-    <input
-        type="number"
-        id="dias"
-        name="dias"
-        min="1"
-        step="1"
-        required>
-
-    <!-- Se pide el cobro de energía separado de otros servicios -->
-    <label for="factura">
-        Valor del servicio de energía en pesos colombianos
-    </label>
-
-    <!-- Permite ingresar el valor en pesos enteros -->
-    <input
-        type="number"
-        id="factura"
-        name="factura"
-        min="1"
-        step="1"
-        required>
-
-    <!-- Envía el formulario a la función de JavaScript -->
-    <button type="submit">Calcular</button>
-
-</form>
-
-<!-- JavaScript escribirá aquí los resultados -->
-<p id="resultado"></p>
-
+        <!-- JavaScript muestra aquí los resultados -->
+        <p id="resultado"></p>
     </main>
 
     <footer>
-        <p>© 2026 Energía Solar Para Todos.</p>
+        <p>© 2026 Energía para Todos.</p>
     </footer>
 </body>
 </html>

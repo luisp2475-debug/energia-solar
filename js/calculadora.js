@@ -94,11 +94,9 @@ sessionStorage.setItem("ahorroSolar", ahorroMensual.toLocaleString());
 
             "El último pago cubre el saldo restante. " +
             "Al completar el pago de la instalación, " +
-            "terminan las cuotas de este plan. " +
+            "terminan las cuotas de este plan. " + "y el sistema solar queda a tu disposición."
 
-            "Simulación educativa con 8 horas, factor 0,80 " +
-            "y ahorro monetario supuesto del 50 %. " +
-            "La generación adicional no garantiza excedentes reales.";
+           ;
 
     } else {
         // Indicar que se deben corregir los datos

@@ -3,72 +3,77 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contacto | Energía Solar</title>
+
+    <title>Contacto | Energía para Todos</title>
+
+    <!-- Cargar estilos y el código de Contacto que ya funciona -->
     <link rel="stylesheet" href="css/estilos.css">
-    <!-- Cargar el código que recupera la simulación guardada -->
     <script src="js/contacto.js" defer></script>
 </head>
 
 <body>
+    <!-- Encabezado compartido -->
     <header>
-        <h1>Energía Solar Para Todos</h1>
+        <div class="encabezado-contenido">
+            <a href="index.html">
+                <img
+                    class="logo"
+                    src="imagenes/logo-energia-para-todos.png"
+                    alt="Energía para Todos">
+            </a>
 
-        <nav>
-            <a href="index.html">Inicio</a>
-            <a href="calculadora.html">Calculadora</a>
-            <a href="contacto.html">Contacto</a>
-            
-        </nav>
+            <nav>
+                <a href="index.html">Inicio</a>
+                <a href="index.html#nuestros-servicios">Servicios</a>
+                <a href="calculadora.html">Calculadora</a>
+                <a href="contacto.html">Contacto</a>
+            </nav>
+        </div>
     </header>
 
     <main>
-        <h2>Solicita una cotización</h2>
+        <h1>Solicita una cotización</h1>
 
         <p>
             Contáctanos para recibir asesoría sobre la instalación
             de paneles solares en tu hogar o negocio.
         </p>
-        <!-- Mostrar los datos guardados desde Calculadora -->
+
+        <!-- Mostrar la simulación recuperada de sessionStorage -->
         <p id="resumen-simulacion"></p>
 
-        <!-- Agrupar los datos de la persona que solicita información -->
-<form id="formulario-contacto">
+        <!-- Mantener los identificadores que usa contacto.js -->
+        <form id="formulario-contacto">
+            <label for="nombre">Nombre</label>
+            <input
+                type="text"
+                id="nombre"
+                name="nombre"
+                required>
 
-    <!-- Relacionar el texto con el campo nombre -->
-    <label for="nombre">Nombre</label>
-    <input
-        type="text"
-        id="nombre"
-        name="nombre"
-        required>
+            <label for="correo">Correo electrónico</label>
+            <input
+                type="email"
+                id="correo"
+                name="correo"
+                required>
 
-    <!-- Solicitar una dirección de correo -->
-    <label for="correo">Correo electrónico</label>
-    <input
-        type="email"
-        id="correo"
-        name="correo"
-        required>
+            <label for="ciudad">Ciudad</label>
+            <input
+                type="text"
+                id="ciudad"
+                name="ciudad"
+                required>
 
-    <!-- Solicitar la ciudad donde se instalaría el sistema -->
-    <label for="ciudad">Ciudad</label>
-    <input
-        type="text"
-        id="ciudad"
-        name="ciudad"
-        required>
+            <button type="submit">Preparar solicitud</button>
+        </form>
 
-    <!-- Activar la validación y el evento submit -->
-    <button type="submit">Preparar solicitud</button>
-
-</form>
-
-<!-- Aquí mostraremos la confirmación con JavaScript -->
-<p id="mensaje-contacto"></p>
+        <!-- Mostrar la confirmación del formulario -->
+        <p id="mensaje-contacto"></p>
     </main>
 
     <footer>
-        <p>© 2026 Energía Solar Para Todos.</p>
+        <p>© 2026 Energía para Todos.</p>
     </footer>
 </body>
 </html>
